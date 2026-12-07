@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>HealthVault - Overview</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#195b56">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23195b56'/%3E%3Cpath d='M16 8v16M8 16h16' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div class="shell">
+
+    <!-- ========== SIDEBAR (same on every page; only the "active" link changes) ========== -->
+    <aside class="sidebar">
+      <div class="brand"><span class="logo" aria-hidden="true"></span>HealthVault</div>
+
+      <div class="profile">
+        <div class="avatar" aria-hidden="true">AH</div>
+        <div>
+          <strong>Account Holder</strong>
+          <small>ABHA: 1234-5678-9012</small>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Main">
+        <a class="active" aria-current="page" data-icon="overview" href="index.html"><span>Overview</span></a>
+        <a data-icon="records" href="records.html"><span>My Records</span></a>
+        <a data-icon="analytics" href="analytics.html"><span>Analytics</span></a>
+        <a data-icon="family" href="family.html"><span>Family</span></a>
+        <a data-icon="checkin" href="checkin.html"><span>Daily Check-in</span></a>
+        <a data-icon="settings" href="settings.html"><span>Settings</span></a>
+      </nav>
+
+      <div class="signout"><a href="login.html">Sign Out</a></div>
+    </aside>
+
+    <!-- ========== MAIN AREA ========== -->
+    <main class="main">
+      <header class="topbar">
+        <input class="search" type="search" placeholder="Search records..." aria-label="Search records">
+      </header>
+
+      <div class="content">
+
+        <!-- ========== PAGE CONTENT ========== -->
+        <!-- Daily check-in banner -->
+        <div class="panel checkin-banner">
+          <div>
+            <h3>Today's Health Check-in</h3>
+            <span>Takes less than 1 minute · Log your vitals and get your daily risk estimate</span>
+          </div>
+          <a class="btn orange" href="checkin.html">Start Check-in →</a>
+        </div>
+
+        <h1 class="title" data-greeting>Good morning</h1>
+        <p class="subtitle" data-today>Wednesday, 23 September 2026</p>
+
+        <!-- Four summary cards -->
+        <div class="cards">
+          <div class="stat">
+            <b>84</b>
+            <p>Total Documents</p>
+            <small>+3 this month</small>
+          </div>
+          <div class="stat">
+            <b class="value-alert">3</b>
+            <p>Active Prescriptions</p>
+            <small>1 expiring soon</small>
+          </div>
+          <div class="stat">
+            <b>12</b>
+            <p>Check-ins</p>
+            <small>Last 30 days</small>
+          </div>
+          <div class="stat">
+            <b>4</b>
+            <p>Family Members</p>
+            <small>All synced</small>
+          </div>
+        </div>
+
+        <!-- Left: recent records / Right: reminders + emergency card -->
+        <div class="grid2">
+
+          <section class="panel" id="recent-records">
+            <div class="panel-head">Recent Records <a class="link-teal" href="records.html">View all →</a></div>
+
+            <div class="record">
+              <div class="record-icon" data-icon="lab" aria-hidden="true"></div>
+              <div class="record-info">
+                <strong>Complete Blood Count</strong>
+                <small>Lab Report · Dr. Anand Rao · 18 Sep 2026</small>
+              </div>
+              <span class="pill">Normal</span>
+            </div>
+
+            <div class="record">
+              <div class="record-icon" data-icon="rx" aria-hidden="true"></div>
+              <div class="record-info">
+                <strong>Metformin 500mg</strong>
+                <small>Prescription · Dr. Meera Krishnan · 10 Sep 2026</small>
+              </div>
+              <span class="pill orange">Active</span>
+            </div>
+
+            <div class="record">
+              <div class="record-icon" data-icon="xray" aria-hidden="true"></div>
+              <div class="record-info">
+                <strong>Chest X-Ray — AP View</strong>
+                <small>Radiology · City Diagnostics · 2 Aug 2026</small>
+              </div>
+              <span class="pill gray">Reviewed</span>
+            </div>
+
+            <div class="record">
+              <div class="record-icon" data-icon="vaccine" aria-hidden="true"></div>
+              <div class="record-info">
+                <strong>Influenza — Annual</strong>
+                <small>Vaccination · Apollo Clinic · 15 Jul 2026</small>
+              </div>
+              <span class="pill">Done</span>
+            </div>
+          </section>
+
+          <aside>
+            <section class="panel" id="reminders">
+              <div class="panel-head">Upcoming Reminders</div>
+
+              <div class="reminder">
+                <span><b>Metformin 500mg</b><br><small>After lunch · Daily</small></span>
+                <b class="time-soon">1:30 PM</b>
+              </div>
+              <div class="reminder">
+                <span><b>Follow-up: Dr. Krishnan</b><br><small>Diabetologist</small></span>
+                <b>25 Sep</b>
+              </div>
+              <div class="reminder">
+                <span><b>HbA1c Retest due</b><br><small>Every 3 months</small></span>
+                <b>1 Oct</b>
+              </div>
+            </section>
+
+            <div class="emergency">
+              <small>EMERGENCY CARD</small>
+              <h3 id="em-name">Account Holder</h3>
+              <p id="em-info">Blood Type: B+ · Allergies: Penicillin</p>
+              <button class="btn orange full-width" type="button" id="show-qr" data-live>Show QR Code</button>
+            </div>
+          </aside>
+
+        </div>
+
+      </div>
+    </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+  <script src="config.js"></script>
+  <script src="backend.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

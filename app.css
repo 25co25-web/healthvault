@@ -1,0 +1,1427 @@
+/* =====================================================
+   HealthVault - app.css
+   One stylesheet shared by every page.
+   Sections: 1 Setup · 2 Sidebar · 3 Top bar & page basics
+             4 Buttons · 5 Cards & panels · 6 Records
+             7 Tabs & table · 8 Analytics · 9 Family
+             10 Check-in form · 11 Settings · 12 Login
+             13 Small helper classes · 14 Responsive
+   Fonts are loaded with <link> tags in each page's <head>
+   (not @import), and every font has a system fallback.
+===================================================== */
+
+/* ---------- 1. SETUP: font, colours, page reset ---------- */
+
+:root {
+  --bg: #f5f0e8;
+  --surface: #fff;
+  --ink: #082e2d;
+  --muted: #476f76;            /* secondary text (4.9:1 on page bg) */
+  --line: #cfe1df;
+  --line-soft: #e4efed;
+  --teal-900: #195b56;
+  --teal-700: #1f7a72;         /* buttons: white text = 5.1:1 */
+  --teal-link: #087d74;
+  --orange: #cf4a22;           /* white text = 4.5:1 */
+  --orange-dark: #b83f1c;
+  --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --sans: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --sidebar-w: 280px;
+
+  /* icon masks (stroke icons drawn in currentColor) */
+  --i-overview: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%223%22 y=%223%22 width=%227%22 height=%227%22 rx=%221%22/%3E%3Crect x=%2214%22 y=%223%22 width=%227%22 height=%227%22 rx=%221%22/%3E%3Crect x=%2214%22 y=%2214%22 width=%227%22 height=%227%22 rx=%221%22/%3E%3Crect x=%223%22 y=%2214%22 width=%227%22 height=%227%22 rx=%221%22/%3E%3C/svg%3E");
+  --i-records: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z%22/%3E%3Cpolyline points=%2214 2 14 8 20 8%22/%3E%3Cline x1=%2216%22 y1=%2213%22 x2=%228%22 y2=%2213%22/%3E%3Cline x1=%2216%22 y1=%2217%22 x2=%228%22 y2=%2217%22/%3E%3C/svg%3E");
+  --i-analytics: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cline x1=%2218%22 y1=%2220%22 x2=%2218%22 y2=%2210%22/%3E%3Cline x1=%2212%22 y1=%2220%22 x2=%2212%22 y2=%224%22/%3E%3Cline x1=%226%22 y1=%2220%22 x2=%226%22 y2=%2214%22/%3E%3C/svg%3E");
+  --i-family: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2%22/%3E%3Ccircle cx=%229%22 cy=%227%22 r=%224%22/%3E%3Cpath d=%22M23 21v-2a4 4 0 0 0-3-3.87%22/%3E%3Cpath d=%22M16 3.13a4 4 0 0 1 0 7.75%22/%3E%3C/svg%3E");
+  --i-checkin: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpolyline points=%2222 12 18 12 15 21 9 3 6 12 2 12%22/%3E%3C/svg%3E");
+  --i-settings: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cline x1=%224%22 y1=%2221%22 x2=%224%22 y2=%2214%22/%3E%3Cline x1=%224%22 y1=%2210%22 x2=%224%22 y2=%223%22/%3E%3Cline x1=%2212%22 y1=%2221%22 x2=%2212%22 y2=%2212%22/%3E%3Cline x1=%2212%22 y1=%228%22 x2=%2212%22 y2=%223%22/%3E%3Cline x1=%2220%22 y1=%2221%22 x2=%2220%22 y2=%2216%22/%3E%3Cline x1=%2220%22 y1=%2212%22 x2=%2220%22 y2=%223%22/%3E%3Cline x1=%221%22 y1=%2214%22 x2=%227%22 y2=%2214%22/%3E%3Cline x1=%229%22 y1=%228%22 x2=%2215%22 y2=%228%22/%3E%3Cline x1=%2217%22 y1=%2216%22 x2=%2223%22 y2=%2216%22/%3E%3C/svg%3E");
+  --i-signout: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4%22/%3E%3Cpolyline points=%2216 17 21 12 16 7%22/%3E%3Cline x1=%2221%22 y1=%2212%22 x2=%229%22 y2=%2212%22/%3E%3C/svg%3E");
+  --i-lab: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z%22/%3E%3C/svg%3E");
+  --i-rx: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M10.5 20.5 3.5 13.5a4.95 4.95 0 0 1 7-7l7 7a4.95 4.95 0 0 1-7 7z%22/%3E%3Cline x1=%228.5%22 y1=%228.5%22 x2=%2215.5%22 y2=%2215.5%22/%3E%3C/svg%3E");
+  --i-xray: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%223%22 y=%223%22 width=%2218%22 height=%2218%22 rx=%222%22/%3E%3Ccircle cx=%228.5%22 cy=%228.5%22 r=%221.5%22/%3E%3Cpolyline points=%2221 15 16 10 5 21%22/%3E%3C/svg%3E");
+  --i-vaccine: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z%22/%3E%3Cpolyline points=%229 12 11 14 15 10%22/%3E%3C/svg%3E");
+  --i-calendar: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%223%22 y=%224%22 width=%2218%22 height=%2218%22 rx=%222%22/%3E%3Cline x1=%2216%22 y1=%222%22 x2=%2216%22 y2=%226%22/%3E%3Cline x1=%228%22 y1=%222%22 x2=%228%22 y2=%226%22/%3E%3Cline x1=%223%22 y1=%2210%22 x2=%2221%22 y2=%2210%22/%3E%3C/svg%3E");
+  --i-logo: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z%22/%3E%3Cline x1=%2212%22 y1=%2210%22 x2=%2212%22 y2=%2215%22/%3E%3Cline x1=%229.5%22 y1=%2212.5%22 x2=%2214.5%22 y2=%2212.5%22/%3E%3C/svg%3E");
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  font-family: var(--sans);
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+h1, h2, h3, h4, p {
+  margin-top: 0;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 3px solid var(--teal-700);
+  outline-offset: 2px;
+}
+
+/* Sidebar on the left + main area on the right */
+.shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Reusable "icon drawn with a mask" - colour follows the text colour */
+.nav a::before,
+.signout a::before,
+.record-icon::before,
+.logo::before {
+  content: '';
+  flex: none;
+  background: currentColor;
+  -webkit-mask: var(--ic) center / contain no-repeat;
+  mask: var(--ic) center / contain no-repeat;
+}
+
+/* ---------- 2. SIDEBAR ---------- */
+
+.sidebar {
+  width: var(--sidebar-w);
+  background: var(--teal-900);
+  color: #fff;
+  position: fixed;
+  inset: 0 auto 0 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  z-index: 20;
+}
+
+.brand {
+  min-height: 88px;
+  padding: 24px 28px;
+  font-size: 21px;
+  font-weight: 700;
+  border-bottom: 1px solid rgba(255, 255, 255, .12);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+}
+
+.logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .16);
+  display: grid;
+  place-items: center;
+  flex: none;
+  --ic: var(--i-logo);
+}
+
+.logo::before {
+  width: 22px;
+  height: 22px;
+  --ic: var(--i-logo);
+}
+
+.profile {
+  padding: 20px 28px;
+  border-bottom: 1px solid rgba(255, 255, 255, .12);
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  flex: none;
+}
+
+.profile strong {
+  display: block;
+}
+
+.profile small {
+  color: #9ed5d0;
+}
+
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .16);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 15px;
+  flex: none;
+}
+
+.nav {
+  padding: 18px;
+  flex: none;
+}
+
+.nav a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  color: #c4dddb;
+  font-weight: 600;
+  margin-bottom: 4px;
+  transition: background .15s, color .15s;
+}
+
+.nav a::before {
+  width: 20px;
+  height: 20px;
+  --ic: var(--i-overview);
+}
+
+.nav a[data-icon="overview"]::before  { --ic: var(--i-overview); }
+.nav a[data-icon="records"]::before   { --ic: var(--i-records); }
+.nav a[data-icon="analytics"]::before { --ic: var(--i-analytics); }
+.nav a[data-icon="family"]::before    { --ic: var(--i-family); }
+.nav a[data-icon="checkin"]::before   { --ic: var(--i-checkin); }
+.nav a[data-icon="settings"]::before  { --ic: var(--i-settings); }
+
+/* the page you are on (class="active") and the link under the mouse */
+.nav a.active,
+.nav a:hover {
+  background: rgba(255, 255, 255, .15);
+  color: #fff;
+}
+
+.sidebar :focus-visible {
+  outline-color: #fff;
+}
+
+.signout {
+  margin: auto 18px 20px;
+  border-top: 1px solid rgba(255, 255, 255, .12);
+  padding-top: 12px;
+  flex: none;
+}
+
+.signout a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  color: #c4dddb;
+  font-weight: 600;
+}
+
+.signout a::before {
+  width: 20px;
+  height: 20px;
+  --ic: var(--i-signout);
+}
+
+.signout a:hover {
+  background: rgba(255, 255, 255, .15);
+  color: #fff;
+}
+
+/* ---------- 3. TOP BAR & PAGE BASICS ---------- */
+
+.main {
+  margin-left: var(--sidebar-w);
+  min-width: 0;
+  width: calc(100% - var(--sidebar-w));
+  min-height: 100vh;
+}
+
+.topbar {
+  height: 74px;
+  background: #fbf9f5;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.search {
+  width: 100%;
+  max-width: 400px;
+  height: 48px;
+  border: 1px solid var(--line);
+  background: #f0f8f7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23476f76' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E") no-repeat 16px center / 18px;
+  border-radius: 15px;
+  padding: 0 18px 0 44px;
+  font-size: 16px;
+}
+
+.search::placeholder {
+  color: #5f8087;
+}
+
+.content {
+  padding: 30px 28px 48px;
+}
+
+.title {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 31px;
+  line-height: 1.2;
+  margin: 0 0 4px;
+}
+
+.subtitle {
+  color: var(--muted);
+  margin: 0 0 24px;
+}
+
+/* Title on the left, buttons on the right */
+.page-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.page-head .subtitle {
+  margin-bottom: 0;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ---------- 4. BUTTONS ---------- */
+
+.btn {
+  display: inline-block;
+  border: 0;
+  background: var(--teal-700);
+  color: #fff;
+  padding: 14px 22px;
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.3;
+  text-align: center;
+  cursor: pointer;
+  transition: background .15s;
+}
+
+.btn:hover {
+  background: var(--teal-900);
+}
+
+.btn.orange {
+  background: var(--orange);
+}
+
+.btn.orange:hover {
+  background: var(--orange-dark);
+}
+
+/* White button with a border */
+.outline {
+  width: 100%;
+  background: #fff;
+  color: var(--teal-700);
+  border: 1px solid var(--line);
+  padding: 11px 18px;
+  border-radius: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .15s, border-color .15s;
+}
+
+.outline:hover {
+  background: #f0f8f7;
+  border-color: var(--teal-700);
+}
+
+/* ---------- 5. CARDS & PANELS (Overview page) ---------- */
+
+/* Four number cards at the top */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 20px;
+}
+
+.stat {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 25px;
+}
+
+.stat b {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 38px;
+  line-height: 1.1;
+  display: block;
+  margin: 6px 0 4px;
+}
+
+.stat p {
+  margin: 0;
+  font-weight: 600;
+}
+
+.stat small {
+  color: var(--muted);
+}
+
+/* Recent Records (wide) + Reminders (narrow) side by side */
+.grid2 {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 28px;
+  margin-top: 30px;
+  align-items: start;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+/* Green "Today's Health Check-in" banner (a .panel with new colours) */
+.checkin-banner {
+  background: linear-gradient(100deg, var(--teal-900), #247f77);
+  border: 0;
+  color: #fff;
+  padding: 26px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  margin-bottom: 28px;
+}
+
+.checkin-banner h3 {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 22px;
+  margin: 0 0 5px;
+}
+
+.panel-head {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--line-soft);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+}
+
+.panel-head a {
+  font-weight: 600;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+/* ---------- 6. RECORD LIST ROWS, PILLS, REMINDERS ---------- */
+
+.record {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.record:last-child {
+  border-bottom: 0;
+}
+
+/* Rounded square that holds an icon (set with data-icon="lab" etc.) */
+.record-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #edf7f5;
+  display: grid;
+  place-items: center;
+  color: #0f6b64;
+  flex: none;
+}
+
+.record-icon::before {
+  width: 22px;
+  height: 22px;
+  --ic: var(--i-records);
+}
+
+.record-icon[data-icon="lab"]::before      { --ic: var(--i-lab); }
+.record-icon[data-icon="rx"]::before       { --ic: var(--i-rx); }
+.record-icon[data-icon="xray"]::before     { --ic: var(--i-xray); }
+.record-icon[data-icon="vaccine"]::before  { --ic: var(--i-vaccine); }
+.record-icon[data-icon="calendar"]::before { --ic: var(--i-calendar); }
+
+.record-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.record-info strong,
+.record-info b {
+  display: block;
+}
+
+.record-info small {
+  display: block;
+  color: var(--muted);
+}
+
+/* Small rounded status label: Normal / Active / Reviewed ... */
+.pill {
+  display: inline-block;
+  width: fit-content;
+  justify-self: start;
+  white-space: nowrap;
+  padding: 6px 14px;
+  border-radius: 20px;
+  background: #d9efeb;
+  color: #0f6b64;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.pill.orange {
+  background: #ffe6db;
+  color: #b3400f;
+}
+
+.pill.gray {
+  background: #e9edf4;
+  color: #536780;
+}
+
+.reminder {
+  margin: 14px;
+  padding: 17px;
+  border-radius: 16px;
+  background: #faf7f2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.reminder small {
+  color: var(--muted);
+}
+
+.emergency {
+  margin-top: 20px;
+  background: var(--teal-900);
+  color: #fff;
+  border-radius: 20px;
+  padding: 25px;
+}
+
+.emergency h3 {
+  margin: 4px 0 6px;
+}
+
+.emergency small {
+  color: #9ed5d0;
+  letter-spacing: .04em;
+}
+
+/* ---------- 7. TABS & TABLE (Records + Analytics pages) ---------- */
+
+/* Search box + category tabs on the Records page */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-bottom: 24px;
+}
+
+.toolbar .search {
+  flex: 1 1 260px;
+  max-width: 430px;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.toolbar .tabs {
+  margin-bottom: 0;
+}
+
+.tab {
+  padding: 10px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .15s, border-color .15s;
+}
+
+.tab:hover {
+  border-color: var(--teal-700);
+}
+
+.tab.active {
+  background: var(--teal-700);
+  border-color: var(--teal-700);
+  color: #fff;
+}
+
+.table {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+/* 5 columns: document, type, date, size, status */
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, .8fr) minmax(0, .9fr);
+  align-items: center;
+  gap: 12px;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.row.header {
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: .04em;
+  background: #f5faf9;
+}
+
+.row:last-child {
+  border-bottom: 0;
+}
+
+.row .doc small {
+  display: block;
+  color: var(--muted);
+}
+
+.empty {
+  padding: 40px 24px;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* ---------- 8. ANALYTICS CHARTS ---------- */
+
+.charts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.chart {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 24px;
+  min-width: 0;
+}
+
+.chart h4 {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  letter-spacing: .03em;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+/* The big number on the right of each chart title */
+.chart h4 b {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 25px;
+  white-space: nowrap;
+}
+
+.chart h4 b small {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.value-bp    { color: #cf4a22; }   /* blood pressure */
+.value-sugar { color: #9a54bf; }   /* blood sugar    */
+.value-heart { color: #cf3428; }   /* heart rate     */
+.value-temp  { color: #b85a00; }   /* temperature    */
+
+.fakechart {
+  height: 150px;
+  margin-top: 18px;
+  position: relative;
+}
+
+.fakechart svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.fakechart .grid {
+  stroke: #e4efed;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.fakechart .line {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.axis {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 2%;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* ---------- 9. FAMILY PAGE ---------- */
+
+.family-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 20px;
+}
+
+.member {
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 24px;
+}
+
+.member .avatar {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 12px;
+  background: #d9efeb;
+  color: #0f6b64;
+  font-size: 20px;
+}
+
+.member h3 {
+  margin-bottom: 4px;
+}
+
+.member p {
+  color: var(--muted);
+  margin-bottom: 0;
+}
+
+.member .docs {
+  background: #edf7f5;
+  border-radius: 14px;
+  padding: 12px;
+  margin: 16px 0;
+  font-weight: 700;
+}
+
+.member .docs b {
+  font-family: var(--serif);
+  font-size: 24px;
+}
+
+.member .docs small {
+  color: var(--muted);
+  letter-spacing: .04em;
+}
+
+.family-upcoming {
+  margin-top: 40px;
+}
+
+/* ---------- 10. DAILY CHECK-IN FORM ---------- */
+
+.checkin {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+/* "1 Log Vitals — 2 Risk Estimate" progress line */
+.steps {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 25px 0 32px;
+}
+
+.step-line {
+  flex: 1;
+  max-width: 120px;
+  height: 2px;
+  background: var(--line);
+}
+
+.step-num {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: currentColor;
+  margin-right: 8px;
+}
+
+.step-num i {
+  font-style: normal;
+  font-size: 14px;
+  color: #fff;
+}
+
+.step-active {
+  color: #0f6b64;
+}
+
+.step-inactive {
+  color: #6b7a8c;
+}
+
+.form-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.form-card label,
+.form-card .label {
+  display: block;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: .03em;
+  color: #2d6068;
+  margin-bottom: 12px;
+}
+
+.input {
+  width: 100%;
+  height: 60px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fbf9f5;
+  padding: 0 20px;
+  font-size: 18px;
+}
+
+.input:focus {
+  border-color: var(--teal-700);
+  outline: 3px solid rgba(31, 122, 114, .25);
+  outline-offset: 0;
+}
+
+/* Helper text under an input ("Normal fasting: 70-99 ...") */
+.hint {
+  display: block;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Two inputs side by side (blood pressure) */
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.two label {
+  font-weight: 500;
+  letter-spacing: 0;
+  margin-bottom: 8px;
+}
+
+.two small {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.label .hint {
+  display: inline;
+  margin: 0;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.symptoms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.symptom {
+  padding: 11px 18px;
+  border: 1px solid var(--line);
+  border-radius: 25px;
+  background: #f2f9f8;
+  cursor: pointer;
+  line-height: 1.3;
+  transition: background .15s, color .15s, border-color .15s;
+}
+
+.symptom:hover {
+  border-color: var(--teal-700);
+}
+
+.symptom[aria-pressed="true"] {
+  background: var(--teal-700);
+  border-color: var(--teal-700);
+  color: #fff;
+}
+
+.wide {
+  width: 100%;
+  margin-top: 4px;
+}
+
+/* ---------- 11. SETTINGS PAGE ---------- */
+
+.settings-card {
+  max-width: 850px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 8px 25px;
+}
+
+.setting {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line-soft);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.setting:last-child {
+  border: 0;
+}
+
+.setting b,
+.setting small {
+  display: block;
+}
+
+.setting small {
+  color: var(--muted);
+}
+
+/* On/off switch: a real checkbox, so it works with keyboard and screen readers */
+.switch {
+  position: relative;
+  flex: none;
+  width: 48px;
+  height: 26px;
+  display: inline-block;
+}
+
+.switch input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.switch span {
+  position: absolute;
+  inset: 0;
+  background: #b4c7c5;
+  border-radius: 20px;
+  transition: background .2s;
+}
+
+.switch span::after {
+  content: '';
+  width: 20px;
+  height: 20px;
+  background: #fff;
+  border-radius: 50%;
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  transition: transform .2s;
+}
+
+.switch input:checked + span {
+  background: var(--teal-700);
+}
+
+.switch input:checked + span::after {
+  transform: translateX(22px);
+}
+
+.switch input:focus-visible + span {
+  outline: 3px solid var(--teal-700);
+  outline-offset: 2px;
+}
+
+/* ---------- 12. LOGIN PAGE ---------- */
+
+/* Left green panel (43%) + right form (57%) */
+.login-wrap {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 43fr) minmax(0, 57fr);
+}
+
+.login-left {
+  background: var(--teal-900);
+  color: #fff;
+  padding: 60px;
+}
+
+.login-left .brand {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+}
+
+.login-left h1 {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(32px, 3.4vw, 44px);
+  line-height: 1.2;
+  margin: 100px 0 20px;
+}
+
+.login-left h1 em {
+  font-style: italic;
+}
+
+.login-left p {
+  color: #d5e8e6;
+  max-width: 460px;
+}
+
+.login-right {
+  padding: 48px clamp(24px, 6vw, 80px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-box {
+  width: 100%;
+  max-width: 520px;
+}
+
+/* Brand mark above the form: only shown when the green panel is hidden */
+.login-brand {
+  display: none;
+  margin-bottom: 28px;
+  color: var(--teal-900);
+  font-size: 21px;
+  font-weight: 700;
+  align-items: center;
+  gap: 12px;
+}
+
+.login-brand .logo {
+  background: var(--teal-900);
+  color: #fff;
+}
+
+.login-box h2 {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 34px;
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+
+.login-box label {
+  display: block;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: .04em;
+  margin: 20px 0 8px;
+}
+
+.login-box input {
+  width: 100%;
+  height: 58px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: #fff;
+  padding: 0 18px;
+  font-size: 16px;
+}
+
+.login-box input:focus {
+  border-color: var(--teal-700);
+  outline: 3px solid rgba(31, 122, 114, .25);
+  outline-offset: 0;
+}
+
+.login-box select {
+  width: 100%;
+  height: 58px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: #fff;
+  padding: 0 14px;
+  font-size: 16px;
+}
+
+.login-box select:focus {
+  border-color: var(--teal-700);
+  outline: 3px solid rgba(31, 122, 114, .25);
+  outline-offset: 0;
+}
+
+.login-box button {
+  width: 100%;
+  margin-top: 24px;
+  height: 58px;
+}
+
+/* "Don't have an account?" line under the button */
+.login-footer {
+  text-align: center;
+  margin-top: 28px;
+  color: var(--muted);
+}
+
+/* ---------- 13. SMALL HELPER CLASSES ---------- */
+
+.link-teal {
+  color: var(--teal-link);
+}
+
+.value-alert {            /* orange-brown number, e.g. "1 expiring soon" card */
+  color: #b84a20;
+}
+
+.time-soon {              /* orange reminder time */
+  color: #c24a22;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.auto-width {
+  width: auto;
+}
+
+/* ---------- 14. RESPONSIVE (smaller screens) ---------- */
+
+/* Laptops: stack Recent Records above Reminders */
+@media (max-width: 1100px) {
+  .grid2,
+  .charts { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Tablets: narrower sidebar */
+@media (max-width: 1000px) {
+  :root { --sidebar-w: 240px; }
+  .brand { padding: 24px 20px; }
+  .profile { padding: 20px; }
+  .login-wrap { grid-template-columns: minmax(0, 1fr); }
+  .login-left { display: none; }
+  .login-brand { display: flex; }
+}
+
+/* Phones: sidebar becomes a sticky top bar with a scrolling menu */
+@media (max-width: 760px) {
+  .shell { display: block; }
+
+  .sidebar {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    overflow: visible;
+  }
+
+  .brand {
+    min-height: 56px;
+    padding: 0 16px;
+    border-bottom: 0;
+    font-size: 19px;
+  }
+
+  .logo { width: 32px; height: 32px; border-radius: 10px; }
+  .logo::before { width: 19px; height: 19px; }
+
+  .profile { display: none; }
+
+  .nav {
+    display: flex;
+    gap: 6px;
+    padding: 0 12px 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .nav::-webkit-scrollbar { display: none; }
+
+  .nav a {
+    flex: none;
+    margin: 0;
+    padding: 9px 14px;
+    gap: 8px;
+    font-size: 15px;
+    white-space: nowrap;
+  }
+
+  .nav a::before { width: 18px; height: 18px; }
+
+  .signout {
+    position: absolute;
+    top: 0;
+    right: 4px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    height: 56px;
+    display: flex;
+    align-items: center;
+  }
+
+  .signout a { padding: 8px 12px; font-size: 15px; }
+
+  .main { margin-left: 0; width: 100%; }
+
+  .topbar { position: static; height: auto; padding: 12px 15px; }
+  .search { max-width: none; }
+  .content { padding: 20px 15px 40px; }
+  .title { font-size: 27px; }
+
+  .two { grid-template-columns: 1fr; }
+  .form-card { padding: 20px; }
+  .login-box h2 { font-size: 29px; }
+
+  .checkin-banner { padding: 22px 20px; }
+  .checkin-banner .btn { width: 100%; }
+  .page-head .actions { width: 100%; }
+
+  /* Table header hides; each row becomes a small card with labels */
+  .row.header { display: none; }
+
+  .row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 16px 18px;
+  }
+
+  .row [data-label] {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .row [data-label]::before {
+    content: attr(data-label);
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .row .doc { display: block; margin-bottom: 4px; }
+  .row .doc::before { display: none; }
+
+  .record { padding: 16px 18px; flex-wrap: wrap; }
+  .panel-head { padding: 16px 18px; }
+}
+
+/* ---------- 15. BACKEND UI: dialogs, messages, small buttons ---------- */
+
+.modal {
+  border: 0;
+  border-radius: 20px;
+  padding: 0;
+  width: min(480px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 20px 60px rgba(8, 46, 45, .35);
+}
+
+.modal::backdrop {
+  background: rgba(8, 46, 45, .55);
+}
+
+.modal-form {
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.modal-form h3 {
+  font-family: var(--serif);
+  font-size: 24px;
+  margin: 0 0 12px;
+}
+
+.modal-form label {
+  font-weight: 700;
+  font-size: 14px;
+  margin-top: 12px;
+}
+
+.modal-form .input {
+  height: 50px;
+  font-size: 16px;
+  padding: 0 14px;
+  background: #fbf9f5;
+}
+
+.modal-form input[type="file"] {
+  padding: 10px 14px;
+  height: auto;
+}
+
+.modal-form .actions {
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+
+.opt {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.form-msg {
+  color: #b3261e;
+  font-size: 14px;
+  min-height: 0;
+  margin: 10px 0 0;
+}
+
+.form-msg:empty {
+  display: none;
+}
+
+.link-btn {
+  background: none;
+  border: 0;
+  padding: 2px 4px;
+  font-weight: 700;
+  color: var(--teal-link);
+  cursor: pointer;
+}
+
+.link-btn:hover {
+  text-decoration: underline;
+}
+
+.link-btn.danger {
+  color: #b3261e;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.member .link-btn.danger {
+  display: block;
+  margin: 10px auto 0;
+}
+
+.open-file:hover {
+  text-decoration: underline;
+  color: var(--teal-link);
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  background: var(--teal-900);
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(8, 46, 45, .3);
+  z-index: 100;
+  max-width: calc(100% - 32px);
+}
+
+.demo-bar {
+  background: #fff4d6;
+  border: 1px solid #f0d58a;
+  color: #6b4e00;
+  border-radius: 14px;
+  padding: 10px 16px;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.nodata {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+
+#risk-factors {
+  margin: 0 0 16px;
+  padding-left: 20px;
+}
+
+.login-footer .link-btn {
+  padding: 0;
+  font-size: inherit;
+}

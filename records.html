@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>HealthVault - My Records</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#195b56">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23195b56'/%3E%3Cpath d='M16 8v16M8 16h16' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div class="shell">
+
+    <!-- ========== SIDEBAR (same on every page; only the "active" link changes) ========== -->
+    <aside class="sidebar">
+      <div class="brand"><span class="logo" aria-hidden="true"></span>HealthVault</div>
+
+      <div class="profile">
+        <div class="avatar" aria-hidden="true">AH</div>
+        <div>
+          <strong>Account Holder</strong>
+          <small>ABHA: 1234-5678-9012</small>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Main">
+        <a data-icon="overview" href="index.html"><span>Overview</span></a>
+        <a class="active" aria-current="page" data-icon="records" href="records.html"><span>My Records</span></a>
+        <a data-icon="analytics" href="analytics.html"><span>Analytics</span></a>
+        <a data-icon="family" href="family.html"><span>Family</span></a>
+        <a data-icon="checkin" href="checkin.html"><span>Daily Check-in</span></a>
+        <a data-icon="settings" href="settings.html"><span>Settings</span></a>
+      </nav>
+
+      <div class="signout"><a href="login.html">Sign Out</a></div>
+    </aside>
+
+    <!-- ========== MAIN AREA ========== -->
+    <main class="main">
+      <header class="topbar">
+        <input class="search" type="search" placeholder="Search records..." aria-label="Search records" data-record-search>
+      </header>
+
+      <div class="content">
+
+        <!-- ========== PAGE CONTENT ========== -->
+        <!-- Title + Share / Upload buttons -->
+        <div class="page-head">
+          <div>
+            <h1 class="title">My Records</h1>
+            <p class="subtitle">5 documents · 11.2 MB used of 5 GB</p>
+          </div>
+          <div class="actions">
+            <button class="outline auto-width" type="button" id="share-btn" data-live>Share</button>
+            <button class="btn" type="button" id="upload-btn" data-live>Upload</button>
+          </div>
+        </div>
+        <!-- Search box + category tabs -->
+        <div class="toolbar">
+          <input class="search" type="search" placeholder="Search by name or doctor ..." aria-label="Search by name or doctor" data-record-search>
+          <div class="tabs" role="group" aria-label="Filter by type" data-filter-group>
+            <button type="button" class="tab active" aria-pressed="true" data-filter="all">All</button>
+            <button type="button" class="tab" aria-pressed="false" data-filter="Lab Report">Lab Report</button>
+            <button type="button" class="tab" aria-pressed="false" data-filter="Prescription">Prescription</button>
+            <button type="button" class="tab" aria-pressed="false" data-filter="Radiology">Radiology</button>
+            <button type="button" class="tab" aria-pressed="false" data-filter="Vaccination">Vaccination</button>
+            <button type="button" class="tab" aria-pressed="false" data-filter="Discharge">Discharge</button>
+          </div>
+        </div>
+
+        <!-- Records table: DOCUMENT | TYPE | DATE | SIZE | STATUS -->
+        <div class="table">
+          <div class="row header">
+            <span>DOCUMENT</span>
+            <span>TYPE</span>
+            <span>DATE</span>
+            <span>SIZE</span>
+            <span>STATUS</span>
+          </div>
+
+          <div class="row" data-type="Lab Report">
+            <span class="doc"><b>Complete Blood Count</b><small>Apollo Diagnostics</small></span>
+            <span data-label="Type">Lab Report</span>
+            <span data-label="Date">18 Sep 2026</span>
+            <span data-label="Size">1.2 MB</span>
+            <span data-label="Status"><span class="pill">Normal</span></span>
+          </div>
+
+          <div class="row" data-type="Prescription">
+            <span class="doc"><b>Metformin 500mg</b><small>Fortis Hospital</small></span>
+            <span data-label="Type">Prescription</span>
+            <span data-label="Date">10 Sep 2026</span>
+            <span data-label="Size">0.3 MB</span>
+            <span data-label="Status"><span class="pill orange">Active</span></span>
+          </div>
+
+          <div class="row" data-type="Radiology">
+            <span class="doc"><b>Chest X-Ray — AP View</b><small>City Diagnostics</small></span>
+            <span data-label="Type">Radiology</span>
+            <span data-label="Date">2 Aug 2026</span>
+            <span data-label="Size">8.7 MB</span>
+            <span data-label="Status"><span class="pill gray">Reviewed</span></span>
+          </div>
+
+          <div class="row" data-type="Vaccination">
+            <span class="doc"><b>Influenza — Annual</b><small>Apollo Clinic</small></span>
+            <span data-label="Type">Vaccination</span>
+            <span data-label="Date">15 Jul 2026</span>
+            <span data-label="Size">0.1 MB</span>
+            <span data-label="Status"><span class="pill">Done</span></span>
+          </div>
+
+          <div class="row" data-type="Lab Report">
+            <span class="doc"><b>HbA1c — Glycated Haemoglobin</b><small>Thyrocare</small></span>
+            <span data-label="Type">Lab Report</span>
+            <span data-label="Date">1 Jul 2026</span>
+            <span data-label="Size">0.9 MB</span>
+            <span data-label="Status"><span class="pill orange">High</span></span>
+          </div>
+
+          <div class="empty" id="no-results" hidden>No records match your search.</div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="config.js"></script>
+  <script src="backend.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

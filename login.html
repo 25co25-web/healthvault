@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>HealthVault - Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#195b56">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23195b56'/%3E%3Cpath d='M16 8v16M8 16h16' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div class="login-wrap">
+
+    <!-- ========== LEFT SIDE: green welcome panel ========== -->
+    <section class="login-left">
+      <div class="brand"><span class="logo" aria-hidden="true"></span>HealthVault</div>
+
+      <h1>Your health history,<br><em>always with you.</em></h1>
+      <p>Secure, encrypted, and accessible anywhere. Your health records — always at hand when you need them most.</p>
+    </section>
+
+    <!-- ========== RIGHT SIDE: sign-in form ========== -->
+    <main class="login-right">
+      <div class="login-box">
+        <div class="login-brand"><span class="logo" aria-hidden="true"></span>HealthVault</div>
+
+        <h2 id="login-title">Welcome back</h2>
+        <p class="subtitle" id="login-sub">Sign in to access your health records</p>
+
+        <!-- Sign in: email OR phone + password.  Sign up: account type + details (fields change with the type). -->
+        <form id="login-form" novalidate>
+
+          <!-- SIGN UP ONLY: who is signing up -->
+          <div id="role-row" hidden>
+            <label for="role">SIGN UP AS</label>
+            <select id="role">
+              <option value="patient">Patient</option>
+              <option value="doctor">Doctor</option>
+              <option value="hospital">Hospital</option>
+              <option value="lab">Lab</option>
+            </select>
+          </div>
+
+          <!-- SIGN UP, PATIENT: user name + ABHA number -->
+          <div id="patient-fields" hidden>
+            <label for="username">USER NAME</label>
+            <input id="username" type="text" autocomplete="username" placeholder="e.g. rahul_sharma">
+
+            <label for="abha">ABHA NUMBER</label>
+            <input id="abha" type="text" inputmode="numeric" maxlength="17" autocomplete="off" placeholder="12-3456-7890-1234">
+          </div>
+
+          <!-- SIGN UP, DOCTOR / HOSPITAL / LAB: name + type (e.g. ENT) -->
+          <div id="provider-fields" hidden>
+            <label for="provider-name" id="provider-name-label">NAME</label>
+            <input id="provider-name" type="text" autocomplete="organization" placeholder="Name">
+
+            <label for="provider-type" id="provider-type-label">TYPE</label>
+            <input id="provider-type" type="text" autocomplete="off" placeholder="e.g. ENT">
+          </div>
+
+          <!-- SIGN UP: email + phone -->
+          <div id="email-row" hidden>
+            <label for="email">EMAIL ADDRESS</label>
+            <input id="email" type="email" autocomplete="email" placeholder="you@example.com">
+          </div>
+          <div id="phone-row" hidden>
+            <label for="phone">PHONE NUMBER</label>
+            <input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="9876543210">
+          </div>
+
+          <!-- SIGN IN: email or phone -->
+          <div id="identifier-row">
+            <label for="identifier">EMAIL OR PHONE NUMBER</label>
+            <input id="identifier" type="text" autocomplete="username" placeholder="you@example.com or 9876543210">
+          </div>
+
+          <label for="password">PASSWORD</label>
+          <input id="password" type="password" autocomplete="current-password" placeholder="••••••••">
+
+          <div id="confirm-row" hidden>
+            <label for="confirm">CONFIRM PASSWORD</label>
+            <input id="confirm" type="password" autocomplete="new-password" placeholder="••••••••">
+          </div>
+
+          <p class="form-msg" id="login-msg" role="alert"></p>
+          <button class="btn" type="submit" id="login-submit">Sign In</button>
+        </form>
+
+        <p class="login-footer"><span id="footer-text">Don't have an account?</span> <button type="button" class="link-btn" id="toggle-mode">Create one free</button></p>
+      </div>
+    </main>
+
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="config.js"></script>
+  <script src="backend.js" defer></script>
+</body>
+</html>

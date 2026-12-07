@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>HealthVault - Analytics</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#195b56">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23195b56'/%3E%3Cpath d='M16 8v16M8 16h16' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div class="shell">
+
+    <!-- ========== SIDEBAR (same on every page; only the "active" link changes) ========== -->
+    <aside class="sidebar">
+      <div class="brand"><span class="logo" aria-hidden="true"></span>HealthVault</div>
+
+      <div class="profile">
+        <div class="avatar" aria-hidden="true">AH</div>
+        <div>
+          <strong>Account Holder</strong>
+          <small>ABHA: 1234-5678-9012</small>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Main">
+        <a data-icon="overview" href="index.html"><span>Overview</span></a>
+        <a data-icon="records" href="records.html"><span>My Records</span></a>
+        <a class="active" aria-current="page" data-icon="analytics" href="analytics.html"><span>Analytics</span></a>
+        <a data-icon="family" href="family.html"><span>Family</span></a>
+        <a data-icon="checkin" href="checkin.html"><span>Daily Check-in</span></a>
+        <a data-icon="settings" href="settings.html"><span>Settings</span></a>
+      </nav>
+
+      <div class="signout"><a href="login.html">Sign Out</a></div>
+    </aside>
+
+    <!-- ========== MAIN AREA ========== -->
+    <main class="main">
+      <header class="topbar">
+        <input class="search" type="search" placeholder="Search records..." aria-label="Search records">
+      </header>
+
+      <div class="content">
+
+        <!-- ========== PAGE CONTENT ========== -->
+        <h1 class="title">Health Analytics</h1>
+        <p class="subtitle">Trends, risk insights, and prediction history from your daily check-ins.</p>
+
+        <div class="tabs" role="group" aria-label="Analytics view">
+          <button type="button" class="tab active" aria-pressed="true">Vitals</button>
+          <button type="button" class="tab" aria-pressed="false">7-Day Trends</button>
+          <button type="button" class="tab" aria-pressed="false">30-Day Trends</button>
+          <button type="button" class="tab" aria-pressed="false">Health Risk</button>
+          <button type="button" class="tab" aria-pressed="false">Prediction History</button>
+        </div>
+
+        <section class="panel" id="cond-panel">
+          <div class="panel-head">Possible Conditions <small id="cond-date"></small></div>
+          <div id="cond-list"><div class="empty">Log a daily check-in to see this.</div></div>
+          <p class="hint">Rule-based screening from your vitals and symptoms, not a medical diagnosis. See a doctor if concerned.</p>
+        </section>
+
+        <!-- Four charts. The lines are fixed demo drawings (SVG), not real data. -->
+        <div class="charts">
+          <div class="chart" data-metric="sys" data-color="#cf4a22">
+            <h4>BLOOD PRESSURE (SYSTOLIC) <b class="value-bp">111 <small>mmHg</small></b></h4>
+            <div class="fakechart">
+              <svg viewBox="0 0 500 140" preserveAspectRatio="none" role="img" aria-label="Blood pressure trend over 7 days, latest 111 mmHg">
+                <line class="grid" x1="0" y1="35" x2="500" y2="35"/>
+                <line class="grid" x1="0" y1="70" x2="500" y2="70"/>
+                <line class="grid" x1="0" y1="105" x2="500" y2="105"/>
+                <polygon points="10,75 80,35 155,32 230,55 310,105 390,112 475,112 475,140 10,140" fill="#cf4a22" opacity=".08"/>
+                <polyline class="line" points="10,75 80,35 155,32 230,55 310,105 390,112 475,112" stroke="#cf4a22"/>
+              </svg>
+            </div>
+            <div class="axis" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+          </div>
+
+          <div class="chart" data-metric="sugar" data-color="#9a54bf">
+            <h4>BLOOD SUGAR <b class="value-sugar">95 <small>mg/dL</small></b></h4>
+            <div class="fakechart">
+              <svg viewBox="0 0 500 140" preserveAspectRatio="none" role="img" aria-label="Blood sugar trend over 7 days, latest 95 mg/dL">
+                <line class="grid" x1="0" y1="35" x2="500" y2="35"/>
+                <line class="grid" x1="0" y1="70" x2="500" y2="70"/>
+                <line class="grid" x1="0" y1="105" x2="500" y2="105"/>
+                <polygon points="10,65 80,92 155,100 230,108 310,85 390,58 475,30 475,140 10,140" fill="#9a54bf" opacity=".08"/>
+                <polyline class="line" points="10,65 80,92 155,100 230,108 310,85 390,58 475,30" stroke="#9a54bf"/>
+              </svg>
+            </div>
+            <div class="axis" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+          </div>
+
+          <div class="chart" data-metric="hr" data-color="#cf3428">
+            <h4>HEART RATE <b class="value-heart">78 <small>BPM</small></b></h4>
+            <div class="fakechart">
+              <svg viewBox="0 0 500 140" preserveAspectRatio="none" role="img" aria-label="Heart rate trend over 7 days, latest 78 BPM">
+                <line class="grid" x1="0" y1="35" x2="500" y2="35"/>
+                <line class="grid" x1="0" y1="70" x2="500" y2="70"/>
+                <line class="grid" x1="0" y1="105" x2="500" y2="105"/>
+                <polygon points="10,40 80,45 155,105 230,125 310,100 390,62 475,45 475,140 10,140" fill="#cf3428" opacity=".08"/>
+                <polyline class="line" points="10,40 80,45 155,105 230,125 310,100 390,62 475,45" stroke="#cf3428"/>
+              </svg>
+            </div>
+            <div class="axis" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+          </div>
+
+          <div class="chart" data-metric="temp" data-color="#b85a00">
+            <h4>TEMPERATURE <b class="value-temp">37.4 <small>°C</small></b></h4>
+            <div class="fakechart">
+              <svg viewBox="0 0 500 140" preserveAspectRatio="none" role="img" aria-label="Temperature trend over 7 days, latest 37.4 °C">
+                <line class="grid" x1="0" y1="35" x2="500" y2="35"/>
+                <line class="grid" x1="0" y1="70" x2="500" y2="70"/>
+                <line class="grid" x1="0" y1="105" x2="500" y2="105"/>
+                <polygon points="10,120 80,105 155,105 230,80 310,72 390,50 475,42 475,140 10,140" fill="#b85a00" opacity=".08"/>
+                <polyline class="line" points="10,120 80,105 155,105 230,80 310,72 390,50 475,42" stroke="#b85a00"/>
+              </svg>
+            </div>
+            <div class="axis" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+          </div>
+
+        </div>
+
+      </div>
+    </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="config.js"></script>
+  <script src="backend.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

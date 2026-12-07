@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>HealthVault - Daily Check-in</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#195b56">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23195b56'/%3E%3Cpath d='M16 8v16M8 16h16' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div class="shell">
+
+    <!-- ========== SIDEBAR (same on every page; only the "active" link changes) ========== -->
+    <aside class="sidebar">
+      <div class="brand"><span class="logo" aria-hidden="true"></span>HealthVault</div>
+
+      <div class="profile">
+        <div class="avatar" aria-hidden="true">AH</div>
+        <div>
+          <strong>Account Holder</strong>
+          <small>ABHA: 1234-5678-9012</small>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Main">
+        <a data-icon="overview" href="index.html"><span>Overview</span></a>
+        <a data-icon="records" href="records.html"><span>My Records</span></a>
+        <a data-icon="analytics" href="analytics.html"><span>Analytics</span></a>
+        <a data-icon="family" href="family.html"><span>Family</span></a>
+        <a class="active" aria-current="page" data-icon="checkin" href="checkin.html"><span>Daily Check-in</span></a>
+        <a data-icon="settings" href="settings.html"><span>Settings</span></a>
+      </nav>
+
+      <div class="signout"><a href="login.html">Sign Out</a></div>
+    </aside>
+
+    <!-- ========== MAIN AREA ========== -->
+    <main class="main">
+      <header class="topbar">
+        <input class="search" type="search" placeholder="Search records..." aria-label="Search records">
+      </header>
+
+      <div class="content">
+
+        <!-- ========== PAGE CONTENT ========== -->
+        <div class="checkin">
+          <h1 class="title">Daily Health Check-in</h1>
+          <p class="subtitle" data-today>Thursday, 1 October 2026</p>
+
+          <!-- Progress: step 1 (current) → step 2 -->
+          <div class="steps" aria-label="Step 1 of 2">
+            <b class="step-active" id="step-1"><span class="step-num"><i>1</i></span>Log Vitals</b>
+            <span class="step-line" aria-hidden="true"></span>
+            <span class="step-inactive" id="step-2"><span class="step-num"><i>2</i></span>Risk Estimate</span>
+          </div>
+
+          <form id="checkin-form">
+
+            <div class="form-card">
+              <label for="temp">BODY TEMPERATURE (°C)</label>
+              <input class="input" id="temp" name="temp" type="number" inputmode="decimal" step="0.1" min="30" max="45" required placeholder="e.g. 37.2" aria-describedby="temp-hint">
+              <small class="hint" id="temp-hint">Below 37.5 — Normal · 37.5–38 — Low grade · Above 38 — Elevated</small>
+            </div>
+
+            <div class="form-card">
+              <div class="label" id="bp-label">BLOOD PRESSURE (MMHG)</div>
+              <div class="two" role="group" aria-labelledby="bp-label">
+                <div>
+                  <label for="sys"><small>Systolic (upper number)</small></label>
+                  <input class="input" id="sys" name="systolic" type="number" inputmode="numeric" min="50" max="260" required placeholder="e.g. 120">
+                </div>
+                <div>
+                  <label for="dia"><small>Diastolic (lower number)</small></label>
+                  <input class="input" id="dia" name="diastolic" type="number" inputmode="numeric" min="30" max="160" required placeholder="e.g. 80">
+                </div>
+              </div>
+            </div>
+
+            <div class="form-card">
+              <label for="sugar">BLOOD SUGAR (MG/DL)</label>
+              <input class="input" id="sugar" name="sugar" type="number" inputmode="numeric" min="20" max="600" required placeholder="e.g. 95" aria-describedby="sugar-hint">
+              <small class="hint" id="sugar-hint">Normal fasting: 70–99 · Pre-diabetic: 100–125 · Diabetic range: 126+</small>
+            </div>
+
+            <div class="form-card">
+              <label for="hr">HEART RATE (BPM)</label>
+              <input class="input" id="hr" name="heartrate" type="number" inputmode="numeric" min="20" max="250" required placeholder="e.g. 72" aria-describedby="hr-hint">
+              <small class="hint" id="hr-hint">Normal resting: 60–100 BPM · Below 60 or above 100 warrants monitoring</small>
+            </div>
+
+            <div class="form-card">
+              <div class="label" id="sym-label">SYMPTOMS <span class="hint">— select all that apply</span></div>
+              <div class="symptoms" role="group" aria-labelledby="sym-label">
+                <button type="button" class="symptom" aria-pressed="false">Fever</button>
+                <button type="button" class="symptom" aria-pressed="false">Cough</button>
+                <button type="button" class="symptom" aria-pressed="false">Headache</button>
+                <button type="button" class="symptom" aria-pressed="false">Fatigue</button>
+                <button type="button" class="symptom" aria-pressed="false">Sore Throat</button>
+                <button type="button" class="symptom" aria-pressed="false">Breathing Difficulty</button>
+                <button type="button" class="symptom" aria-pressed="false">Dizziness</button>
+                <button type="button" class="symptom" aria-pressed="false" data-none>None</button>
+              </div>
+            </div>
+
+            <button class="btn wide" type="submit">Get Risk Estimate →</button>
+          </form>
+
+          <section class="form-card" id="risk-result" hidden>
+            <div class="label">YOUR RISK ESTIMATE</div>
+            <p><span class="pill" id="risk-pill">Low risk</span></p>
+            <ul id="risk-factors"></ul>
+            <div class="label">POSSIBLE CONDITIONS</div>
+            <div id="cond-list"></div>
+            <p class="hint">A simple rule-based estimate from the ranges above, not a medical diagnosis. If you feel very unwell or have trouble breathing, get medical help.</p>
+            <button type="button" class="btn" id="new-checkin">Log another check-in</button>
+          </section>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="config.js"></script>
+  <script src="backend.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

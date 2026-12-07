@@ -1,0 +1,14 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Env / secrets (anon key is public; never commit service-role key)
+.env
+.env.*
+*.local
+
+# Dependencies / logs
+node_modules/
+*.log

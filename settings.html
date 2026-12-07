@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>HealthVault - Settings</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#195b56">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23195b56'/%3E%3Cpath d='M16 8v16M8 16h16' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div class="shell">
+
+    <!-- ========== SIDEBAR (same on every page; only the "active" link changes) ========== -->
+    <aside class="sidebar">
+      <div class="brand"><span class="logo" aria-hidden="true"></span>HealthVault</div>
+
+      <div class="profile">
+        <div class="avatar" aria-hidden="true">AH</div>
+        <div>
+          <strong>Account Holder</strong>
+          <small>ABHA: 1234-5678-9012</small>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Main">
+        <a data-icon="overview" href="index.html"><span>Overview</span></a>
+        <a data-icon="records" href="records.html"><span>My Records</span></a>
+        <a data-icon="analytics" href="analytics.html"><span>Analytics</span></a>
+        <a data-icon="family" href="family.html"><span>Family</span></a>
+        <a data-icon="checkin" href="checkin.html"><span>Daily Check-in</span></a>
+        <a class="active" aria-current="page" data-icon="settings" href="settings.html"><span>Settings</span></a>
+      </nav>
+
+      <div class="signout"><a href="login.html">Sign Out</a></div>
+    </aside>
+
+    <!-- ========== MAIN AREA ========== -->
+    <main class="main">
+      <header class="topbar">
+        <input class="search" type="search" placeholder="Search records..." aria-label="Search records">
+      </header>
+
+      <div class="content">
+
+        <!-- ========== PAGE CONTENT ========== -->
+        <h1 class="title">Settings</h1>
+        <p class="subtitle">Manage your account, privacy, and notification preferences.</p>
+
+        <div class="settings-card">
+
+          <div class="setting">
+            <div><b>Profile Information</b><br><small>Update your name, contact details, and ABHA information.</small></div>
+            <button class="outline auto-width" type="button" id="edit-profile" data-live>Edit</button>
+          </div>
+
+          <div class="setting">
+            <div><b>My Family Code</b><br><small>Share this code so a family member can add you: <b id="fam-code">—</b></small></div>
+            <button class="outline auto-width" type="button" id="copy-code" data-live>Copy</button>
+          </div>
+
+          <div class="setting">
+            <div><b>Notifications</b><br><small>Health reminders and important record updates.</small></div>
+            <label class="switch"><input type="checkbox" id="notif" checked aria-label="Notifications"><span></span></label>
+          </div>
+
+          <div class="setting">
+            <div><b>Data &amp; Privacy</b><br><small>Encryption, sharing permissions, and account privacy.</small></div>
+            <button class="outline auto-width" type="button" data-demo="Privacy settings">Manage</button>
+          </div>
+
+          <div class="setting">
+            <div><b>Security</b><br><small>Change password and manage active sessions.</small></div>
+            <button class="outline auto-width" type="button" id="change-password" data-live>Manage</button>
+          </div>
+
+          <div class="setting">
+            <div><b>Language</b><br><small>English</small></div>
+            <button class="outline auto-width" type="button" data-demo="Language">Change</button>
+          </div>
+
+        </div>
+
+      </div>
+    </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="config.js"></script>
+  <script src="backend.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
